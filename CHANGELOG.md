@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.15.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.14.0...teamcity-mcp-v2.15.0) (2026-11-29)
+
+
+### Features
+
+* **config:** add MCP_EXTRA_TOOLS to expose single full-mode tools in dev mode ([#571](https://github.com/Daghis/teamcity-mcp/issues/571)) ([c4bc188](https://github.com/Daghis/teamcity-mcp/commit/c4bc188b33c7cbed188170b6275b56378dd5d569))
+
 ## [2.14.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.13.0...teamcity-mcp-v2.14.0) (2026-11-29)
 
 
