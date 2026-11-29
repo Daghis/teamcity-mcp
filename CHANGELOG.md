@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.13.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.12.16...teamcity-mcp-v2.13.0) (2026-11-29)
+
+
+### Features
+
+* **builds:** add agentName and agentId to trigger_build ([#567](https://github.com/Daghis/teamcity-mcp/issues/567)) ([1820a67](https://github.com/Daghis/teamcity-mcp/commit/1820a67d14e2ed132472b8369c87123de136a260))
+
 ## [2.12.16](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.12.15...teamcity-mcp-v2.12.16) (2026-11-12)
 
 
