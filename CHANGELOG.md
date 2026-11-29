@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.14.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.13.0...teamcity-mcp-v2.14.0) (2026-11-29)
+
+
+### Features
+
+* **builds:** add moveToTop option to trigger_build ([#569](https://github.com/Daghis/teamcity-mcp/issues/569)) ([907a57c](https://github.com/Daghis/teamcity-mcp/commit/907a57cf4820fb6afbbef27cd27a24780d3df133))
+
 ## [2.13.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.12.16...teamcity-mcp-v2.13.0) (2026-11-29)
 
 
