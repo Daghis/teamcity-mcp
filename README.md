@@ -11,10 +11,15 @@ A Model Control Protocol (MCP) server that bridges AI coding assistants with Jet
   <img width="380" height="200" src="https://glama.ai/mcp/servers/@Daghis/teamcity-mcp/badge" alt="TeamCity Server MCP server" />
 </a>
 
-> [!NOTE]
-> **Project status (October 2026): stable, low-key maintenance.** This does what it set out to do and is no longer under active development. It still works and stays installable; issues and PRs may get slow or no response, and security fixes are best-effort.
+> [!WARNING]
+> **This project is no longer maintained (November 2026).** It still works and the published npm package stays installable, but there will be no further development, bug fixes, or releases, and new issues and pull requests won't be reviewed. Security fixes are not guaranteed.
 >
-> JetBrains now ships official AI integration for TeamCity — an MCP server built into TeamCity 2026.1+ and the [TeamCity CLI](https://github.com/JetBrains/teamcity-cli) with an installable agent skill — which is the better default for most workflows. See [_How this compares to JetBrains' official tooling_](#how-this-compares-to-jetbrains-official-tooling) below before adopting.
+> For new setups, use JetBrains' official tooling instead:
+>
+> - **[TeamCity CLI](https://github.com/JetBrains/teamcity-cli)** (`npm install -g @jetbrains/teamcity-cli`): works with TeamCity 2020.1+ (including Cloud), ships an agent skill for Claude Code, Cursor, and others, and covers more than this project's Full mode.
+> - **[TeamCity MCP](https://www.jetbrains.com/help/teamcity/ai-agent-integration.html)**: built into TeamCity 2026.1+ at `<server-url>/app/mcp`.
+>
+> Where they don't yet fit: the built-in MCP needs TeamCity 2026.1 or later and admin setup, and its tools are mostly generic REST calls. If you're on an older server, can't get admin help, or depend on task-shaped tools here such as `wait_for_build`, test-failure analysis, or the Dev/Full mode write controls, this project may still be useful as is. It's MIT-licensed, so fork it if you want to carry it forward. See [_How this compares to JetBrains' official tooling_](#how-this-compares-to-jetbrains-official-tooling) for details.
 
 ## Overview
 
@@ -73,7 +78,7 @@ JetBrains' tooling is evolving quickly, so rather than pin down a feature-by-fea
 - [AI agent integration docs](https://www.jetbrains.com/help/teamcity/ai-agent-integration.html) — the built-in MCP, its tools, and safe vs. brave mode
 - [TeamCity CLI docs](https://www.jetbrains.com/help/teamcity/teamcity-cli.html) and [agent skill](https://www.jetbrains.com/help/teamcity/teamcity-cli-ai-agent-integration.html) — the terminal + agent-skill path
 
-If you're comfortable with JetBrains' CLI, you may not need this project at all. It stays MIT-licensed and installable for whatever the built-ins don't yet reach — fork it if you want to take it further yourself.
+If you're comfortable with JetBrains' CLI, you may not need this project at all. This project is no longer maintained, but it stays MIT-licensed and installable for whatever the built-ins don't yet reach. Fork it if you want to take it further yourself.
 
 ## Installation
 
@@ -350,7 +355,7 @@ See also: [`docs/TEAMCITY_MCP_TOOLS_GUIDE.md`](docs/TEAMCITY_MCP_TOOLS_GUIDE.md)
 
 ## Contributing
 
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+This project is no longer maintained, and new issues and pull requests won't be reviewed. If you want to change it, please fork it. [CONTRIBUTING.md](CONTRIBUTING.md) still documents the conventions the codebase follows, which may help if you do.
 
 ## Security
 
@@ -384,8 +389,7 @@ This repository has GitHub secret scanning and push protection enabled. See [SEC
 
 ## Support
 
-- GitHub Issues: [Report bugs or request features](https://github.com/Daghis/teamcity-mcp/issues)
-- Documentation: See the `docs/` folder in this repository
+This project is no longer maintained, so there is no active support. The `docs/` folder in this repository still describes how everything works. For a supported option, see JetBrains' [TeamCity CLI](https://github.com/JetBrains/teamcity-cli) and the [TeamCity MCP](https://www.jetbrains.com/help/teamcity/ai-agent-integration.html) built into TeamCity 2026.1+.
 
 ## Acknowledgments
 
