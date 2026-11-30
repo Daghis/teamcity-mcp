@@ -13,16 +13,11 @@ vulnerability".
 
 ## Response Timeline
 
-- We aim to acknowledge receipt within 48 hours.
-- We will provide an initial assessment within 7 days.
-- We will work with you to understand and resolve the issue promptly.
+This project is no longer maintained. Reports are still welcome through the channels above, but responses and fixes are not guaranteed, and there may be no further releases.
 
 ## Supported Versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| Latest  | :white_check_mark: |
-| < 1.0   | :x:                |
+No versions receive regular security updates. If you need a supported tool, see JetBrains' [TeamCity CLI](https://github.com/JetBrains/teamcity-cli) and the [TeamCity MCP](https://www.jetbrains.com/help/teamcity/ai-agent-integration.html) built into TeamCity 2026.1+.
 
 ## Security Measures
 

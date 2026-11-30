@@ -1,5 +1,11 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
-  - name: Question or Discussion
-    url: https://github.com/Daghis/teamcity-mcp/discussions
-    about: For questions and discussions, please use GitHub Discussions instead of opening an issue.
+  - name: TeamCity CLI (JetBrains, supported)
+    url: https://github.com/JetBrains/teamcity-cli
+    about: This project is no longer maintained. JetBrains' TeamCity CLI works with TeamCity 2020.1+ and ships an agent skill.
+  - name: TeamCity MCP (built into TeamCity 2026.1+)
+    url: https://www.jetbrains.com/help/teamcity/ai-agent-integration.html
+    about: JetBrains' official MCP server, built into TeamCity 2026.1 and later.
+  - name: Report a security vulnerability
+    url: https://github.com/Daghis/teamcity-mcp/security/advisories/new
+    about: Please don't report vulnerabilities in public issues. Note that fixes are not guaranteed.

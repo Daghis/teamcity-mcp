@@ -1,0 +1,22 @@
+name: Issue (project no longer maintained)
+description: This project is no longer maintained, and new issues won't be reviewed.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This project is no longer maintained, and new issues won't be reviewed.** Anything opened here may be closed without a response.
+
+        For a supported alternative, see JetBrains' [TeamCity CLI](https://github.com/JetBrains/teamcity-cli) and the [TeamCity MCP](https://www.jetbrains.com/help/teamcity/ai-agent-integration.html) built into TeamCity 2026.1+. If you need a change here, please fork the project.
+  - type: checkboxes
+    id: acknowledge
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I understand this project is no longer maintained and this issue may not get a response.
+          required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
