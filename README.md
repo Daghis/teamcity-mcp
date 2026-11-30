@@ -44,7 +44,7 @@ The TeamCity MCP Server allows developers using AI-powered coding assistants (Cl
 
 **Extra tools in Dev mode:** To use a few Full-mode tools without switching to Full mode, list them in `MCP_EXTRA_TOOLS` (comma-separated), e.g. `MCP_EXTRA_TOOLS=move_queued_build_to_top,reorder_queued_builds`. Unknown names are logged as a warning at startup. Full mode is not affected.
 
-See the [Tools Mode Matrix](docs/mcp-tools-mode-matrix.md) for the complete list of 87 tools and their availability by mode.
+See the [Tools Mode Matrix](docs/mcp-tools-mode-matrix.md) for the complete list of 97 tools and their availability by mode.
 
 ### 🎯 Key Capabilities
 

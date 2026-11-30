@@ -23,8 +23,12 @@ Legend: Dev = developer-focused (PRs/builds/logs/trigger, read-only config). Ful
 | Builds | `trigger_build` | Yes | Yes |
 | Builds | `cancel_queued_build` | Yes | Yes |
 | Builds | `cancel_build` | Yes | Yes |
+| Builds | `get_build_pin` | Yes | Yes |
+| Builds | `set_build_pin` | Yes | Yes |
+| Builds | `list_pinned_builds` | Yes | Yes |
 | Builds | `download_build_artifact` | Yes | Yes |
 | Builds | `download_build_artifacts` | Yes | Yes |
+| Builds | `list_build_artifacts` | Yes | Yes |
 | Build Configs | `list_build_configs` | Yes | Yes |
 | Build Configs | `get_build_config` | Yes | Yes |
 | Build Configs | `create_build_config` | No | Yes |
@@ -40,11 +44,11 @@ Legend: Dev = developer-focused (PRs/builds/logs/trigger, read-only config). Ful
 | Parameters | `add_parameter` | No | Yes |
 | Parameters | `update_parameter` | No | Yes |
 | Parameters | `delete_parameter` | No | Yes |
-| Parameters (Project) | `list_project_parameters` | Yes | Yes |
+| Parameters (Project) | `list_project_parameters` | No | Yes |
 | Parameters (Project) | `add_project_parameter` | No | Yes |
 | Parameters (Project) | `update_project_parameter` | No | Yes |
 | Parameters (Project) | `delete_project_parameter` | No | Yes |
-| Parameters (Output) | `list_output_parameters` | Yes | Yes |
+| Parameters (Output) | `list_output_parameters` | No | Yes |
 | Parameters (Output) | `add_output_parameter` | No | Yes |
 | Parameters (Output) | `update_output_parameter` | No | Yes |
 | Parameters (Output) | `delete_output_parameter` | No | Yes |
@@ -60,6 +64,7 @@ Legend: Dev = developer-focused (PRs/builds/logs/trigger, read-only config). Ful
 | Agents | `list_agent_pools` | No | Yes |
 | Agents | `get_agent_enabled_info` | No | Yes |
 | Agents | `authorize_agent` | No | Yes |
+| Agents | `remove_agent` | No | Yes |
 | Agents | `assign_agent_to_pool` | No | Yes |
 | Agents | `set_agent_enabled` | No | Yes |
 | Agents | `bulk_set_agents_enabled` | No | Yes |
@@ -93,8 +98,11 @@ Legend: Dev = developer-focused (PRs/builds/logs/trigger, read-only config). Ful
 | Branches | `list_branches` | Yes | Yes |
 | Users & Roles | `list_users` | No | Yes |
 | Users & Roles | `list_roles` | No | Yes |
+| SSH Keys | `list_project_ssh_keys` | No | Yes |
+| SSH Keys | `upload_project_ssh_key` | No | Yes |
+| SSH Keys | `delete_project_ssh_key` | No | Yes |
 
-**Summary:** 88 tools total — 32 available in Dev mode, 56 Full-only.
+**Summary:** 97 tools total — 35 available in Dev mode, 62 Full-only.
 
 Notes:
 - Dev mode focuses on developer workflows (builds, tests, logs) and excludes infrastructure/admin tools to reduce context size (~12k tokens saved).
