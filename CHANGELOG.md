@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.16.1](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.16.0...teamcity-mcp-v2.16.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **builds:** honour and validate count and start in the list_builds locator ([#575](https://github.com/Daghis/teamcity-mcp/issues/575)) ([f2f3618](https://github.com/Daghis/teamcity-mcp/commit/f2f36181bbd68cc8d1dcf012ceabc9359444eb42))
+
 ## [2.16.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.15.0...teamcity-mcp-v2.16.0) (2026-11-30)
 
 
