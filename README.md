@@ -19,7 +19,7 @@ A Model Control Protocol (MCP) server that bridges AI coding assistants with Jet
 > - **[TeamCity CLI](https://github.com/JetBrains/teamcity-cli)** (`npm install -g @jetbrains/teamcity-cli`): works with TeamCity 2020.1+ (including Cloud), ships an agent skill for Claude Code, Cursor, and others, and covers more than this project's Full mode.
 > - **[TeamCity MCP](https://www.jetbrains.com/help/teamcity/ai-agent-integration.html)**: built into TeamCity 2026.1+ at `<server-url>/app/mcp`.
 >
-> Where they don't yet fit: the built-in MCP needs TeamCity 2026.1 or later and admin setup, and its tools are mostly generic REST calls. If you're on an older server, can't get admin help, or depend on task-shaped tools here such as `wait_for_build`, test-failure analysis, or the Dev/Full mode write controls, this project may still be useful as is. It's MIT-licensed, so fork it if you want to carry it forward. See [_How this compares to JetBrains' official tooling_](#how-this-compares-to-jetbrains-official-tooling) for details.
+> Where they don't yet fit: the built-in MCP needs TeamCity 2026.1 or later, and its tools are mostly generic REST calls. You can connect to it with an access token from your own profile, but changing its mode is a server setting that needs an administrator. If you're on an older server, or depend on task-shaped tools here such as `wait_for_build`, test-failure analysis, or the Dev/Full mode write controls, this project may still be useful as is. It's MIT-licensed, so fork it if you want to carry it forward. See [_How this compares to JetBrains' official tooling_](#how-this-compares-to-jetbrains-official-tooling) for details.
 
 ## Overview
 
