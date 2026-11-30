@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.15.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.14.0...teamcity-mcp-v2.15.0) (2026-11-29)
+
+
+### Features
+
+* **config:** add MCP_EXTRA_TOOLS to expose single full-mode tools in dev mode ([#571](https://github.com/Daghis/teamcity-mcp/issues/571)) ([c4bc188](https://github.com/Daghis/teamcity-mcp/commit/c4bc188b33c7cbed188170b6275b56378dd5d569))
+
+## [2.14.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.13.0...teamcity-mcp-v2.14.0) (2026-11-29)
+
+
+### Features
+
+* **builds:** add moveToTop option to trigger_build ([#569](https://github.com/Daghis/teamcity-mcp/issues/569)) ([907a57c](https://github.com/Daghis/teamcity-mcp/commit/907a57cf4820fb6afbbef27cd27a24780d3df133))
+
+## [2.13.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.12.16...teamcity-mcp-v2.13.0) (2026-11-29)
+
+
+### Features
+
+* **builds:** add agentName and agentId to trigger_build ([#567](https://github.com/Daghis/teamcity-mcp/issues/567)) ([1820a67](https://github.com/Daghis/teamcity-mcp/commit/1820a67d14e2ed132472b8369c87123de136a260))
+
 ## [2.12.16](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.12.15...teamcity-mcp-v2.12.16) (2026-11-12)
 
 

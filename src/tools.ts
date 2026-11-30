@@ -859,6 +859,11 @@ export function getMCPMode(): 'dev' | 'full' {
   return getMCPModeFromConfig();
 }
 
+export function getExtraToolNames(): string[] {
+  const raw = process.env['MCP_EXTRA_TOOLS'] ?? '';
+  return raw.split(/[\s,]+/).filter((name) => name.length > 0);
+}
+
 /**
  * Developer tools (dev mode) - Read-only operations for developers
  */
@@ -910,11 +915,12 @@ const DEV_TOOLS: ToolDefinition[] = [
     handler: async () => {
       const mode = getMCPMode();
       const toolCount = getAvailableTools().length;
+      const extraTools = getExtraToolNames();
       return {
         content: [
           {
             type: 'text',
-            text: JSON.stringify({ mode, toolCount }, null, 2),
+            text: JSON.stringify({ mode, toolCount, extraTools }, null, 2),
           },
         ],
       };
@@ -1277,16 +1283,36 @@ const DEV_TOOLS: ToolDefinition[] = [
           description: 'Optional build parameters to set when triggering the build',
           additionalProperties: { type: 'string' },
         },
+        agentName: {
+          type: 'string',
+          description: 'Run the build on the agent with this name, e.g. "ciagent-h08" (optional)',
+        },
+        agentId: {
+          type: 'integer',
+          description: 'Run the build on the agent with this id (optional, excludes agentName)',
+        },
+        moveToTop: {
+          type: 'boolean',
+          description:
+            'Put the build at the top of the queue instead of the end (optional, defaults to false)',
+        },
       },
       required: ['buildTypeId'],
     },
     handler: async (args: unknown) => {
-      const schema = z.object({
-        buildTypeId: z.string().min(1),
-        branchName: z.string().min(1).max(255).optional(),
-        comment: z.string().max(500).optional(),
-        properties: z.record(z.string(), z.string()).optional(),
-      });
+      const schema = z
+        .object({
+          buildTypeId: z.string().min(1),
+          branchName: z.string().min(1).max(255).optional(),
+          comment: z.string().max(500).optional(),
+          properties: z.record(z.string(), z.string()).optional(),
+          agentName: z.string().min(1).max(255).optional(),
+          agentId: z.number().int().positive().optional(),
+          moveToTop: z.boolean().optional(),
+        })
+        .refine((value) => value.agentName === undefined || value.agentId === undefined, {
+          message: 'Specify either agentName or agentId, not both',
+        });
 
       return runTool(
         'trigger_build',
@@ -1303,6 +1329,7 @@ const DEV_TOOLS: ToolDefinition[] = [
               ? trimmedPropertyBranch
               : undefined;
           const branchName = normalizedDirectBranch ?? normalizedPropertyBranch;
+          const moveToTop = typed.moveToTop ?? false;
 
           if (
             normalizedDirectBranch &&
@@ -1353,6 +1380,33 @@ const DEV_TOOLS: ToolDefinition[] = [
             buildRequest.properties = propertiesPayload;
           }
 
+          const lookupAgentIdByName = async (name: string): Promise<number | undefined> => {
+            const agentsResponse = await adapter.modules.agents.getAllAgents(
+              `name:(${name})`,
+              'agent(id,name)'
+            );
+            const agents = (agentsResponse.data ?? {}) as { agent?: Array<{ id?: number }> };
+            return agents.agent?.[0]?.id;
+          };
+          const resolvedAgentId =
+            typed.agentId ??
+            (typed.agentName ? await lookupAgentIdByName(typed.agentName) : undefined);
+          if (typed.agentName && resolvedAgentId === undefined) {
+            const errorPayload = {
+              success: false,
+              action: 'trigger_build',
+              error: `Agent not found: name='${typed.agentName}'.`,
+            } as const;
+            return {
+              success: false,
+              error: errorPayload.error,
+              content: [{ type: 'text', text: JSON.stringify(errorPayload, null, 2) }],
+            };
+          }
+          if (resolvedAgentId !== undefined) {
+            buildRequest.agent = { id: resolvedAgentId };
+          }
+
           const sendXmlFallback = async (error: unknown) => {
             const escapeXml = (value: string): string =>
               value
@@ -1376,12 +1430,14 @@ const DEV_TOOLS: ToolDefinition[] = [
                   )
                   .join('')}</properties>`
               : '';
+            const agentPart =
+              resolvedAgentId !== undefined ? `<agent id="${resolvedAgentId}"/>` : '';
             const xml = `<?xml version="1.0" encoding="UTF-8"?><build><buildType id="${escapeXml(
               typed.buildTypeId
-            )}"/>${branchPart}${commentPart}${propertiesPart}</build>`;
+            )}"/>${agentPart}${branchPart}${commentPart}${propertiesPart}</build>`;
             const response = await adapter.http.post('/app/rest/buildQueue', xml, {
               headers: { 'Content-Type': 'application/xml', Accept: 'application/json' },
-              params: { moveToTop: false },
+              params: { moveToTop },
             });
             const build = response.data as {
               id?: number | string;
@@ -1402,7 +1458,7 @@ const DEV_TOOLS: ToolDefinition[] = [
 
           try {
             const response = await adapter.modules.buildQueue.addBuildToQueue(
-              false,
+              moveToTop,
               buildRequest as Build,
               {
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -7442,16 +7498,31 @@ const FULL_MODE_TOOLS: ToolDefinition[] = [
 /**
  * Get all available tools based on current mode
  */
+function getAllTools(): ToolDefinition[] {
+  const map = new Map<string, ToolDefinition>();
+  for (const t of [...DEV_TOOLS, ...FULL_MODE_TOOLS]) map.set(t.name, t);
+  return Array.from(map.values());
+}
+
 export function getAvailableTools(): ToolDefinition[] {
   const mode = getMCPMode();
   if (mode === 'full') {
-    const combined = [...DEV_TOOLS, ...FULL_MODE_TOOLS];
-    const map = new Map<string, ToolDefinition>();
-    for (const t of combined) map.set(t.name, t);
-    return Array.from(map.values());
+    return getAllTools();
   }
   // Dev mode: include only tools not explicitly marked as full
-  return DEV_TOOLS.filter((t) => t.mode !== 'full');
+  const devTools = DEV_TOOLS.filter((t) => t.mode !== 'full');
+  const extraNames = new Set(getExtraToolNames());
+  if (extraNames.size === 0) {
+    return devTools;
+  }
+  const devNames = new Set(devTools.map((t) => t.name));
+  const extraTools = getAllTools().filter((t) => extraNames.has(t.name) && !devNames.has(t.name));
+  return [...devTools, ...extraTools];
+}
+
+export function getUnknownExtraToolNames(): string[] {
+  const known = new Set(getAllTools().map((t) => t.name));
+  return getExtraToolNames().filter((name) => !known.has(name));
 }
 
 /**
