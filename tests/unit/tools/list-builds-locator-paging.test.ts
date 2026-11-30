@@ -85,4 +85,21 @@ describe('list_builds with paging dimensions in the locator', () => {
     expect(ids(payload)).toEqual([2, 3, 4, 5]);
     expect(payload['pagination']).toMatchObject({ mode: 'all', pageSize: 2 });
   });
+
+  it('honours a parenthesised count: in the locator', async () => {
+    const { success, payload } = await listBuilds({ locator: 'count:(2)' });
+
+    expect(success).toBe(true);
+    expect(ids(payload)).toEqual([1, 2]);
+  });
+
+  it.each(['count:0', 'count:-1', 'count:1001', 'start:-1'])(
+    'rejects %s in the locator without calling TeamCity',
+    async (locator) => {
+      const { success } = await listBuilds({ locator, all: true });
+
+      expect(success).toBe(false);
+      expect(getAllBuildsMock).not.toHaveBeenCalled();
+    }
+  );
 });

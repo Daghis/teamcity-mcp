@@ -113,7 +113,9 @@ export interface LocatorPaging {
   start?: number;
 }
 
-const PAGING_SEGMENT = /^(count|start):\s*(\d+)$/i;
+// Matches `count:3`, `count:(3)` and negative values such as `count:-1`, so the
+// caller can reject them instead of sending a duplicate dimension.
+const PAGING_SEGMENT = /^(count|start):\s*(?:\(\s*(-?\d+)\s*\)|(-?\d+))$/i;
 
 /**
  * Remove top-level `count:` and `start:` dimensions from locator segments and
@@ -124,8 +126,9 @@ export function extractPagingSegments(segments: string[]): LocatorPaging {
   const paging: LocatorPaging = { segments: [] };
   for (const segment of segments) {
     const match = PAGING_SEGMENT.exec(segment.trim());
-    if (match?.[1] && match[2]) {
-      const value = parseInt(match[2], 10);
+    const raw = match?.[2] ?? match?.[3];
+    if (match?.[1] && raw !== undefined) {
+      const value = parseInt(raw, 10);
       if (match[1].toLowerCase() === 'count') {
         paging.count = value;
       } else {

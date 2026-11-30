@@ -35,7 +35,11 @@ import {
   type TeamCityClientAdapter,
   createAdapterFromTeamCityAPI,
 } from '@/teamcity/client-adapter';
-import { TeamCityAPIError, TeamCityNotFoundError } from '@/teamcity/errors';
+import {
+  TeamCityAPIError,
+  TeamCityNotFoundError,
+  TeamCityValidationError,
+} from '@/teamcity/errors';
 import { createPaginatedFetcher, fetchAllPages } from '@/teamcity/pagination';
 import { sleep } from '@/utils/async';
 import {
@@ -1153,6 +1157,19 @@ const DEV_TOOLS: ToolDefinition[] = [
             count: locatorCount,
             start: locatorStart,
           } = extractPagingSegments(normalizeLocatorSegments(typed.locator));
+          if (locatorCount !== undefined && (locatorCount < 1 || locatorCount > 1000)) {
+            throw new TeamCityValidationError([
+              {
+                field: 'locator',
+                message: `Locator count:${locatorCount} is out of range; use a value from 1 to 1000`,
+              },
+            ]);
+          }
+          if (locatorStart !== undefined && locatorStart < 0) {
+            throw new TeamCityValidationError([
+              { field: 'locator', message: `Locator start:${locatorStart} must not be negative` },
+            ]);
+          }
           const hasBranchInLocator = hasBranchSegment(locatorSegments);
           const startOffset = locatorStart ?? 0;
 

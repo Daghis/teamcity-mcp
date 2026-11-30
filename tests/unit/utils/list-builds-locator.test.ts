@@ -123,6 +123,15 @@ describe('extractPagingSegments', () => {
     });
   });
 
+  it('accepts parenthesised and negative values', () => {
+    expect(extractPagingSegments(['count:(3)', 'start:( 4 )', 'status:SUCCESS'])).toEqual({
+      segments: ['status:SUCCESS'],
+      count: 3,
+      start: 4,
+    });
+    expect(extractPagingSegments(['count:-1'])).toEqual({ segments: [], count: -1 });
+  });
+
   it('leaves nested and non-numeric paging dimensions untouched', () => {
     const segments = ['snapshotDependency:(to:(id:1),count:2)', 'count:all'];
     expect(extractPagingSegments(segments)).toEqual({ segments });
