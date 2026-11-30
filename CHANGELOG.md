@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.16.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.15.0...teamcity-mcp-v2.16.0) (2026-11-30)
+
+
+### Features
+
+* **builds:** add tools to show, list and change build pins ([#573](https://github.com/Daghis/teamcity-mcp/issues/573)) ([153b5f8](https://github.com/Daghis/teamcity-mcp/commit/153b5f81ae13fd12d1c90582c402a436ec00ed6f))
+
 ## [2.15.0](https://github.com/Daghis/teamcity-mcp/compare/teamcity-mcp-v2.14.0...teamcity-mcp-v2.15.0) (2026-11-29)
 
 
